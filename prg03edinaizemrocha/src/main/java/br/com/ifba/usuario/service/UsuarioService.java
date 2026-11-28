@@ -5,23 +5,25 @@
 package br.com.ifba.usuario.service;
 
 import br.com.ifba.artista.entity.Artista;
-import br.com.ifba.usuario.dao.UsuarioIDao;
 import br.com.ifba.usuario.entity.TipoPerfil;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.exception.UsuarioInvalidoException;
+import br.com.ifba.usuario.repository.UsuarioRepository;
 import br.com.ifba.usuario.validar.ValidadorUsuario;
 import java.util.List;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author edina
  */
+@Service
 public class UsuarioService implements UsuarioIService {
    
-    private final UsuarioIDao dao;
+    private final UsuarioRepository repository;
 
-    public UsuarioService(UsuarioIDao dao) {
-        this.dao = dao;
+    public UsuarioService(UsuarioRepository repository) {
+        this.repository = repository;
     }
     // Regras de negócio do usuário
     @Override
@@ -42,38 +44,38 @@ public class UsuarioService implements UsuarioIService {
     @Override
     public void save(Usuario usuario) {
         validar(usuario);
-        dao.save(usuario);
+        repository.save(usuario);
     }
 
     @Override
     public Usuario update(Usuario usuario) {
         validar(usuario);
-        return dao.update(usuario);
+        return repository.save(usuario);
     }
 
     @Override
     public void delete(Long id) {
-        dao.delete(id);
+        repository.deleteById(id);
     }
 
     @Override
     public Usuario findById(Long id) {
-        return dao.findById(id);
+        return repository.findById(id).orElse(null);
     }
 
     @Override
     public List<Usuario> findAll() {
-        return dao.findAll();
+        return repository.findAll();
     }
 
     @Override
     public Usuario findByLogin(String login) {
-        return dao.findByLogin(login);
+        return repository.findByLogin(login);
     }
 
     @Override
     public List<Usuario> buscarPorNome(String nome) {
-        return dao.buscarPorNome(nome);
+        return repository.findByNomeContainingIgnoreCase(nome);
     }
 
     @Override

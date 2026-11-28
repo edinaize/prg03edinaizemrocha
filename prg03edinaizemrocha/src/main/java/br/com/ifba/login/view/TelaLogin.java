@@ -5,7 +5,6 @@
 package br.com.ifba.login.view;
 
 import br.com.ifba.artista.controller.ArtistaIController;
-import br.com.ifba.infrastructure.exception.DaoException;
 import br.com.ifba.usuario.controller.UsuarioIController;
 import br.com.ifba.usuario.view.TelaCadastroUsuario;
 import br.com.ifba.usuario.entity.Usuario;
@@ -175,7 +174,8 @@ public class TelaLogin extends javax.swing.JFrame {
         try {
             Usuario usuario = usuarioController.findByLogin(loginDigitado);
             autenticado = usuario != null && processar(usuario, loginDigitado, senhaDigitada);
-        } catch (DaoException e) {
+        } catch (org.springframework.dao.DataAccessException
+                 | org.springframework.transaction.TransactionException e) {
             JOptionPane.showMessageDialog(this,
                 "Não foi possível consultar o banco de dados.", "Erro", JOptionPane.ERROR_MESSAGE);
             return;

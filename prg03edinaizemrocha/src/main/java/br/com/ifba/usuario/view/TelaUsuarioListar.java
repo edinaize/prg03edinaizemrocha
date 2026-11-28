@@ -1,7 +1,6 @@
 package br.com.ifba.usuario.view;
 
 import br.com.ifba.artista.controller.ArtistaIController;
-import br.com.ifba.infrastructure.exception.DaoException;
 import br.com.ifba.usuario.controller.UsuarioIController;
 import br.com.ifba.usuario.entity.Usuario;
 import java.awt.Component;
@@ -77,7 +76,8 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
     private void carregarUsuarios() {
         try {
             preencherTabela(usuarioController.findAll());
-        } catch (DaoException e) {
+        } catch (org.springframework.dao.DataAccessException
+                | org.springframework.transaction.TransactionException e) {
             JOptionPane.showMessageDialog(
                     this, "Erro ao carregar usuários: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -113,7 +113,8 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
 
         try {
             preencherTabela(usuarioController.findByNome(busca));
-        } catch (DaoException e) {
+        } catch (org.springframework.dao.DataAccessException
+                | org.springframework.transaction.TransactionException e) {
             JOptionPane.showMessageDialog(
                 this, "Erro ao buscar usuários: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -290,7 +291,8 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
                     usuarioController.delete(id);
                     JOptionPane.showMessageDialog(this, "Usuário removido com sucesso!");
                     pesquisarUsuarios();
-                } catch (DaoException e) {
+                } catch (org.springframework.dao.DataAccessException
+                        | org.springframework.transaction.TransactionException e) {
                     JOptionPane.showMessageDialog(
                         this, "Erro ao remover usuário: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
                 }

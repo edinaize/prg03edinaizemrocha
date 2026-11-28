@@ -4,53 +4,55 @@
  */
 package br.com.ifba.perfil.service;
 
-import br.com.ifba.perfil.dao.PerfilIDao;
 import br.com.ifba.perfil.entity.Perfil;
+import br.com.ifba.perfil.repository.PerfilRepository;
 import java.util.List;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author edina
  */
+@Service
 public class PerfilService implements PerfilIService {
-    private final PerfilIDao dao;
+    private final PerfilRepository repository;
     
-    public PerfilService(PerfilIDao dao) {
-        this.dao = dao;
+    public PerfilService(PerfilRepository repository) {
+        this.repository = repository;
     }
 
     @Override
     public void save(Perfil perfil) {
-        dao.save(perfil);
+        repository.save(perfil);
     }
 
     @Override
     public Perfil update(Perfil perfil) {
-        return dao.update(perfil);
+        return repository.save(perfil);
     }
 
     @Override
     public void delete(Long id) {
-        dao.delete(id);
+        repository.deleteById(id);
     }
 
     @Override
     public Perfil findById(Long id) {
-        return dao.findById(id);
+        return repository.findById(id).orElse(null);
     }
 
     @Override
     public List<Perfil> findAll() {
-        return dao.findAll();
+        return repository.findAll();
     }
 
     @Override
     public Perfil findByUsuarioId(long usuarioId) {
-        return dao.findByUsuarioId(usuarioId);
+        return repository.findByUsuarioId(usuarioId);
     }
 
     @Override
     public List<Perfil> buscarPorNomeUsuario(String nome) {
-        return dao.findByNomeUsuario(nome);
+        return repository.findByUsuarioNomeContainingIgnoreCase(nome);
     }
 }

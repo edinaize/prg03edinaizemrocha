@@ -17,15 +17,9 @@ import org.springframework.data.repository.query.Param;
  */
 public interface ArtistaRepository extends JpaRepository<Artista, Long> {
 
-    List<Artista> findByNomeContainingIgnoreCaseOrderByNomeAsc(String nome);
-
-    @Query("""
-           SELECT a FROM Artista a
-           WHERE LOWER(a.nome) LIKE LOWER(CONCAT('%', :nome, '%'))
-             AND EXISTS (SELECT o.id FROM Obra o
-                         WHERE o.artista = a AND o.categoria = :categoria)
-           ORDER BY a.nome
-           """)
-    List<Artista> pesquisarPorNomeECategoria(@Param("nome") String nome,
-                                             @Param("categoria") CategoriaObra categoria);
+   @Query("select distinct a from Artista a left join a.obras o "
+         + "where (:nome is null or lower(a.nome) like lower(concat('%', :nome, '%'))) "
+         + "and (:categoria is null or o.categoria = :categoria)")
+    List<Artista> search(@Param("nome") String nome,
+                         @Param("categoria") CategoriaObra categoria);
 }

@@ -8,6 +8,8 @@ import br.com.ifba.obra.entity.CategoriaObra;
 import br.com.ifba.obra.entity.Obra;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 /**
  *
@@ -15,7 +17,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
  */
 public interface ObraRepository extends JpaRepository<Obra, Long> {
 
-    List<Obra> findByTituloContainingIgnoreCase(String titulo);
-
-    List<Obra> findByTituloContainingIgnoreCaseAndCategoria(String titulo, CategoriaObra categoria);
+   @Query("select o from Obra o "
+         + "where (:termo is null or lower(o.titulo) like lower(concat('%', :termo, '%'))) "
+         + "and (:categoria is null or o.categoria = :categoria)")
+    List<Obra> search(@Param("termo") String termo,
+                         @Param("categoria") CategoriaObra categoria);
 }

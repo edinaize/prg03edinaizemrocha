@@ -4,49 +4,51 @@
  */
 package br.com.ifba.obra.service;
 
-import br.com.ifba.obra.dao.ObraIDao;
 import br.com.ifba.obra.entity.CategoriaObra;
 import br.com.ifba.obra.entity.Obra;
+import br.com.ifba.obra.repository.ObraRepository;
 import java.util.List;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author edina
  */
+@Service
 public class ObraService implements ObraIService {
-    private final ObraIDao dao;
+    private final ObraRepository repository;
     
-    public ObraService(ObraIDao dao) {
-        this.dao = dao;
+    public ObraService(ObraRepository repository) {
+        this.repository = repository;
     }
 
     @Override
     public void save(Obra obra) {
-        dao.save(obra);
+        repository.save(obra);
     }
 
     @Override
     public Obra update(Obra obra) {
-        return dao.update(obra);
+        return repository.save(obra);
     }
 
     @Override
     public void delete(Long id) {
-        dao.delete(id);
+        repository.deleteById(id);
     }
 
     @Override
     public Obra findById(Long id) {
-        return dao.findById(id);
+        return repository.findById(id).orElse(null);
     }
 
     @Override
     public List<Obra> findAll() {
-        return dao.findAll();
+        return repository.findAll();
     }
 
     @Override
     public List<Obra> pesquisar(String termo, CategoriaObra categoria) {
-        return dao.pesquisar(termo, categoria);
+        return repository.search(termo, categoria);
     }
 }
