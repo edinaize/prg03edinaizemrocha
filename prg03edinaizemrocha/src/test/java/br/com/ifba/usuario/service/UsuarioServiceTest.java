@@ -4,7 +4,7 @@
  */
 package br.com.ifba.usuario.service;
 
-import br.com.ifba.usuario.dao.FakeUsuarioDao;
+import br.com.ifba.usuario.repository.FakeUsuarioRepository;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.exception.UsuarioInvalidoException;
 import static org.junit.jupiter.api.Assertions.*;
@@ -15,13 +15,13 @@ import org.junit.jupiter.api.Test;
  * @author edina
  */
 public class UsuarioServiceTest {
-    private FakeUsuarioDao dao;
+    private FakeUsuarioRepository repository;
     private UsuarioIService service;
 
     @BeforeEach
     void preparar() {
-        dao = new FakeUsuarioDao();
-        service = new UsuarioService(dao);
+        repository = new FakeUsuarioRepository() {};
+        service = new UsuarioService(repository);
     }
 
     private Usuario usuarioValido() {
@@ -36,7 +36,7 @@ public class UsuarioServiceTest {
     void salvaUsuarioValido() {
         service.save(usuarioValido());
 
-        assertEquals(1, dao.findAll().size());
+        assertEquals(1, repository.findAll().size());
     }
 
     @Test
@@ -45,7 +45,7 @@ public class UsuarioServiceTest {
         u.setNome("  ");
 
         assertThrows(UsuarioInvalidoException.class, () -> service.save(u));
-        assertTrue(dao.findAll().isEmpty());
+        assertTrue(repository.findAll().isEmpty());
     }
 
     @Test
@@ -54,7 +54,7 @@ public class UsuarioServiceTest {
         u.setEmail(null);
 
         assertThrows(UsuarioInvalidoException.class, () -> service.save(u));
-        assertTrue(dao.findAll().isEmpty());
+        assertTrue(repository.findAll().isEmpty());
     }
 
     @Test
@@ -63,7 +63,7 @@ public class UsuarioServiceTest {
         u.setSenha("12345");
 
         assertThrows(UsuarioInvalidoException.class, () -> service.save(u));
-        assertTrue(dao.findAll().isEmpty());
+        assertTrue(repository.findAll().isEmpty());
     }
 
     @Test
@@ -72,7 +72,7 @@ public class UsuarioServiceTest {
         u.setLogin("admin01");
 
         assertThrows(UsuarioInvalidoException.class, () -> service.save(u));
-        assertTrue(dao.findAll().isEmpty());
+        assertTrue(repository.findAll().isEmpty());
     }
 
     @Test
@@ -92,6 +92,16 @@ public class UsuarioServiceTest {
 
         service.update(u);
 
-        assertEquals("Maria Silva", dao.findById(u.getId()).getNome());
+        assertEquals("Maria Silva", repository.findById(u.getId()).get().getNome());
+    }
+    
+    @Test
+    void naoSalvaComLoginRepetido() {
+        service.save(usuarioValido());
+        Usuario repetido = usuarioValido();
+        repetido.setEmail("outra@email.com");
+
+        assertThrows(UsuarioInvalidoException.class, () -> service.save(repetido));
+        assertEquals(1, repository.findAll().size());
     }
 }

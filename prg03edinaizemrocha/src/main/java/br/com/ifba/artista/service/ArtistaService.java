@@ -4,8 +4,8 @@
  */
 package br.com.ifba.artista.service;
 
-import br.com.ifba.artista.dao.ArtistaIDao;
 import br.com.ifba.artista.entity.Artista;
+import br.com.ifba.artista.repository.ArtistaRepository;
 import br.com.ifba.artista.validar.ValidadorArtista;
 import br.com.ifba.obra.entity.CategoriaObra;
 import br.com.ifba.usuario.exception.UsuarioInvalidoException;
@@ -19,11 +19,11 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class ArtistaService implements ArtistaIService {
-    private final ArtistaIDao dao;
+    private final ArtistaRepository repository;
     private final UsuarioIService usuarioService;
     
-    public ArtistaService(ArtistaIDao dao, UsuarioIService usuarioService) {
-        this.dao = dao;
+    public ArtistaService(ArtistaRepository repository, UsuarioIService usuarioService) {
+        this.repository = repository;
         this.usuarioService = usuarioService;
     }
 
@@ -38,33 +38,33 @@ public class ArtistaService implements ArtistaIService {
     @Override
     public void save(Artista artista) {
         validar(artista);
-        dao.save(artista);
+        repository.save(artista);
     }
 
     @Override
     public Artista update(Artista artista) {
         validar(artista);
-        return dao.update(artista);
+        return repository.save(artista);
     }
 
     @Override
     public void delete(Long id) {
-        dao.delete(id);
+        repository.deleteById(id);
     }
 
     @Override
     public Artista findById(Long id) {
-        return dao.findById(id);
+        return repository.findById(id).orElse(null);
     }
 
     @Override
     public List<Artista> findAll() {
-        return dao.findAll();  
+        return repository.findAll();  
     }
 
     @Override
     public List<Artista> pesquisar(String nome, CategoriaObra categoria) {
-        return dao.search(nome, categoria);
+        return repository.search(nome, categoria);
     }
     
 }

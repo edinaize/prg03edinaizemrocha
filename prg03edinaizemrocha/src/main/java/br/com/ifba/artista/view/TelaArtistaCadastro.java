@@ -6,7 +6,6 @@ package br.com.ifba.artista.view;
 
 import br.com.ifba.artista.controller.ArtistaIController;
 import br.com.ifba.artista.entity.Artista;
-import br.com.ifba.infrastructure.exception.DaoException;
 import br.com.ifba.usuario.controller.UsuarioIController;
 import br.com.ifba.usuario.exception.UsuarioInvalidoException;
 import br.com.ifba.usuario.view.TelaUsuarioListar;
@@ -158,7 +157,8 @@ public class TelaArtistaCadastro extends JFrame {
            JOptionPane.showMessageDialog(
                 this, e.getMessage(), "Dados inválidos", JOptionPane.ERROR_MESSAGE);
 
-        } catch (DaoException e) {
+        } catch (org.springframework.dao.DataAccessException
+                | org.springframework.transaction.TransactionException e) {
             JOptionPane.showMessageDialog(
                 this,
                 "Não foi possível salvar. Verifique os dados (login e e-mail não podem se repetir) e a conexão com o banco.",

@@ -2,21 +2,19 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
  */
-package br.com.ifba.perfil.dao;
+package br.com.ifba.perfil.repository;
 
-import br.com.ifba.infrastructure.dao.GenericIDao;
 import br.com.ifba.perfil.entity.Perfil;
 import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
  *
  * @author edina
  */
-public interface PerfilIDao extends GenericIDao<Perfil> {
-    // Busca o perfil de um usuário (nulo se não existir)
+public interface PerfilRepository extends JpaRepository<Perfil, Long> {
+
     Perfil findByUsuarioId(long usuarioId);
 
-    // Busca por parte do nome do usuário, em ordem alfabética
-    List<Perfil> findByNomeUsuario(String nome);
-    
+    List<Perfil> findByUsuarioNomeContainingIgnoreCase(String nome);
 }

@@ -2,7 +2,6 @@ package br.com.ifba.artista.view;
 
 import br.com.ifba.artista.controller.ArtistaIController;
 import br.com.ifba.artista.entity.Artista;
-import br.com.ifba.infrastructure.exception.DaoException;
 import br.com.ifba.usuario.controller.UsuarioIController;
 import br.com.ifba.usuario.view.TelaCadastroUsuario;
 import java.awt.Component;
@@ -78,7 +77,8 @@ public class TelaArtistaListar extends javax.swing.JFrame {
      private void carregarArtistas() {
         try {
             preencherTabela(artistaController.findAll());
-        } catch (DaoException e) {
+        } catch (org.springframework.dao.DataAccessException
+                | org.springframework.transaction.TransactionException e) {
             JOptionPane.showMessageDialog(
                     this, "Erro ao carregar artistas: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -115,7 +115,8 @@ public class TelaArtistaListar extends javax.swing.JFrame {
         try {
             // categoria nula = todas as categorias
             preencherTabela(artistaController.pesquisar(busca, null));
-        } catch (DaoException e) {
+        } catch (org.springframework.dao.DataAccessException
+                | org.springframework.transaction.TransactionException e) {
             JOptionPane.showMessageDialog(
                 this, "Erro ao buscar artistas: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -292,7 +293,8 @@ public class TelaArtistaListar extends javax.swing.JFrame {
                     artistaController.delete(id);
                     JOptionPane.showMessageDialog(this, "Artista removido com sucesso!");
                     pesquisarArtistas();
-                } catch (DaoException e) {
+                } catch (org.springframework.dao.DataAccessException
+                        | org.springframework.transaction.TransactionException e) {
                     JOptionPane.showMessageDialog(
                         this, "Erro ao remover artista: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
                 }

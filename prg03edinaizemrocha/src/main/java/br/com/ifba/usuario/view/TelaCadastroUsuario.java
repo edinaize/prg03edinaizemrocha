@@ -7,7 +7,6 @@ package br.com.ifba.usuario.view;
 import br.com.ifba.artista.controller.ArtistaIController;
 import br.com.ifba.artista.entity.Artista;
 import br.com.ifba.artista.view.TelaArtistaCadastro;
-import br.com.ifba.infrastructure.exception.DaoException;
 import br.com.ifba.login.view.TelaLogin;
 import br.com.ifba.usuario.controller.UsuarioIController;
 import br.com.ifba.usuario.entity.TipoPerfil;
@@ -317,7 +316,8 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
                     this, e.getMessage(), "Dados inválidos",
                     JOptionPane.ERROR_MESSAGE
                 );
-            } catch (DaoException e) {
+            } catch (org.springframework.dao.DataAccessException
+                    | org.springframework.transaction.TransactionException e) {
                 JOptionPane.showMessageDialog(
                     this,
                     "Não foi possível salvar. Verifique os dados e a conexão com o banco.",

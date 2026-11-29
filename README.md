@@ -102,3 +102,9 @@ O construtor com todos os campos permite criar o usuário com o cadastro complet
 - Com 10 usuários, tanto a lista quanto o Map são rápidos e a diferença é imperceptível.
 - Com 10.000 usuários, a lista fica lenta porque precisa procurar um por um, enquanto o Map é mais eficiente encontra instantaneamente.
 
+## Atividade 23 Task 02
+
+Foram removidos 12 arquivos relacionados à antiga camada DAO,
+incluindo GenericDao, GenericIDao, UsuarioDao e JPAUtil.
+
+**Total de linhas removidas: 549.**

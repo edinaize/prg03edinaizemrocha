@@ -4,9 +4,9 @@
  */
 package br.com.ifba.artista.service;
 
-import br.com.ifba.artista.dao.FakeArtistaDao;
 import br.com.ifba.artista.entity.Artista;
-import br.com.ifba.usuario.dao.FakeUsuarioDao;
+import br.com.ifba.artista.repository.FakeArtistaRepository;
+import br.com.ifba.usuario.repository.FakeUsuarioRepository;
 import br.com.ifba.usuario.exception.UsuarioInvalidoException;
 import br.com.ifba.usuario.service.UsuarioService;
 import static org.junit.jupiter.api.Assertions.*;
@@ -17,13 +17,13 @@ import org.junit.jupiter.api.Test;
  * @author edina
  */
 public class ArtistaServiceTest {
-    private FakeArtistaDao dao;
+    private FakeArtistaRepository repository;
     private ArtistaIService service;
 
     @BeforeEach
     void preparar() {
-        dao = new FakeArtistaDao();
-        service = new ArtistaService(dao, new UsuarioService(new FakeUsuarioDao()));
+        repository = new FakeArtistaRepository();
+        service = new ArtistaService(repository, new UsuarioService(new FakeUsuarioRepository()));
     }
 
     private Artista artistaValido() {
@@ -39,7 +39,7 @@ public class ArtistaServiceTest {
     void salvaArtistaValido() {
         service.save(artistaValido());
 
-        assertEquals(1, dao.findAll().size());
+        assertEquals(1, repository.findAll().size());
     }
 
     @Test
@@ -48,7 +48,7 @@ public class ArtistaServiceTest {
         a.setEstilo("  ");
 
         assertThrows(UsuarioInvalidoException.class, () -> service.save(a));
-        assertTrue(dao.findAll().isEmpty());
+        assertTrue(repository.findAll().isEmpty());
     }
 
     @Test
@@ -65,7 +65,7 @@ public class ArtistaServiceTest {
         a.setSenha("123");
 
         assertThrows(UsuarioInvalidoException.class, () -> service.save(a));
-        assertTrue(dao.findAll().isEmpty());
+        assertTrue(repository.findAll().isEmpty());
     }
 
     @Test
