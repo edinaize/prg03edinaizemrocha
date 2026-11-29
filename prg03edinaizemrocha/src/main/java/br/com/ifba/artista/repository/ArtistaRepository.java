@@ -19,7 +19,8 @@ public interface ArtistaRepository extends JpaRepository<Artista, Long> {
 
    @Query("select distinct a from Artista a left join a.obras o "
          + "where (:nome is null or lower(a.nome) like lower(concat('%', :nome, '%'))) "
-         + "and (:categoria is null or o.categoria = :categoria)")
+         + "and (:categoria is null or o.categoria = :categoria)"
+         + "order by a.nome")
     List<Artista> search(@Param("nome") String nome,
                          @Param("categoria") CategoriaObra categoria);
 }
