@@ -94,4 +94,14 @@ public class UsuarioServiceTest {
 
         assertEquals("Maria Silva", repository.findById(u.getId()).get().getNome());
     }
+    
+    @Test
+    void naoSalvaComLoginRepetido() {
+        service.save(usuarioValido());
+        Usuario repetido = usuarioValido();
+        repetido.setEmail("outra@email.com");
+
+        assertThrows(UsuarioInvalidoException.class, () -> service.save(repetido));
+        assertEquals(1, repository.findAll().size());
+    }
 }
