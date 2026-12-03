@@ -16,6 +16,10 @@ import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
 /**
  *
@@ -24,52 +28,36 @@ import java.util.List;
 @Entity
 @Table(name = "artistas")
 @PrimaryKeyJoinColumn(name = "id")
+@NoArgsConstructor
+@ToString(callSuper = true, exclude = "obras")
 public class Artista extends Usuario {
     
     // Dados específicos do artista
     @Column(length = 1000)
+    @Getter 
+    @Setter
     private String biografia;
+    
     @Column(nullable = false)
+    
+    @Getter 
+    @Setter
     private String estilo;
+    
+    @Getter 
+    @Setter
     private String localizacao;
  
     // Lista de obras do artista
     @OneToMany(mappedBy = "artista", cascade = CascadeType.REMOVE)
     private final List<Obra> obras = new ArrayList<>();
  
-    // Construtor
-    public Artista() {
-        setTipoPerfil(TipoPerfil.ARTISTA);
-    }
+    { setTipoPerfil(TipoPerfil.ARTISTA);}
+    
     // Construtor com dados principais
     public Artista(String nome, String login, String senha) {
         super(nome, login, senha);
         setTipoPerfil(TipoPerfil.ARTISTA);
-    }
- 
-    // Getters e setters dos atributos
-    public String getBiografia() {
-        return biografia;
-    }
- 
-    public void setBiografia(String biografia) {
-        this.biografia = biografia;
-    }
- 
-    public String getEstilo() {
-        return estilo;
-    }
- 
-    public void setEstilo(String estilo) {
-        this.estilo = estilo;
-    }
- 
-    public String getLocalizacao() {
-        return localizacao;
-    }
- 
-    public void setLocalizacao(String localizacao) {
-        this.localizacao = localizacao;
     }
  
     // Adiciona uma obra à lista

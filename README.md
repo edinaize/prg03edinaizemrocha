@@ -108,3 +108,13 @@ Foram removidos 12 arquivos relacionados à antiga camada DAO,
 incluindo GenericDao, GenericIDao, UsuarioDao e JPAUtil.
 
 **Total de linhas removidas: 549.**
+
+## Atividade 24 Task 02
+$ git diff --stat
+ .../java/br/com/ifba/artista/entity/Artista.java   |  46 +++----
+ .../infrastructure/entity/PersistenceEntity.java   |   7 +-
+ .../main/java/br/com/ifba/obra/entity/Obra.java    |  91 ++++---------
+ .../java/br/com/ifba/perfil/entity/Perfil.java     |  82 +++---------
+ .../java/br/com/ifba/usuario/entity/Usuario.java   | 142 +++++----------------
+ 5 files changed, 95 insertions(+), 273 deletions(-)
+
