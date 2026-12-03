@@ -70,8 +70,8 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>25</maven.compiler.release>
-         <start-class>br.com.ifba.Principal</start-class>
-        <exec.mainClass>br.com.ifba.Principal</exec.mainClass>
+         <start-class>br.com.ifba.ProjetoApplication</start-class>
+        <exec.mainClass>br.com.ifba.ProjetoApplication</exec.mainClass>
     </properties>
         <build>
         <plugins>
