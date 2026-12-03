@@ -11,20 +11,20 @@ import br.com.ifba.usuario.exception.UsuarioInvalidoException;
 import br.com.ifba.usuario.repository.UsuarioRepository;
 import br.com.ifba.usuario.validar.ValidadorUsuario;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /**
  *
  * @author edina
  */
+@Slf4j
+@RequiredArgsConstructor
 @Service
 public class UsuarioService implements UsuarioIService {
    
     private final UsuarioRepository repository;
-
-    public UsuarioService(UsuarioRepository repository) {
-        this.repository = repository;
-    }
     // Regras de negócio do usuário
     @Override
     public void validar(Usuario usuario) {
@@ -42,12 +42,15 @@ public class UsuarioService implements UsuarioIService {
         if (usuario.getId() == 0 && repository.existsByLogin(usuario.getLogin())) {
             throw new UsuarioInvalidoException("Este login já está em uso.");
         }
+        log.debug("senha forte: {}", ValidadorUsuario.senhaTemTamanhoMinimo(usuario.getSenha()));
     }
     
     @Override
     public void save(Usuario usuario) {
+        log.info("Salvando usuário: {}", usuario.getLogin());
         validar(usuario);
         repository.save(usuario);
+        log.info("Usuário cadastrado");
     }
 
     @Override
@@ -73,7 +76,11 @@ public class UsuarioService implements UsuarioIService {
 
     @Override
     public Usuario findByLogin(String login) {
-        return repository.findByLogin(login);
+        Usuario usuario = repository.findByLogin(login);
+        if (usuario == null) {
+            log.warn("login inexistente: {}", login);
+        }
+        return usuario;
     }
 
     @Override

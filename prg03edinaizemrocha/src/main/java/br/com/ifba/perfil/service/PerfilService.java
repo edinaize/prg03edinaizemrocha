@@ -7,19 +7,18 @@ package br.com.ifba.perfil.service;
 import br.com.ifba.perfil.entity.Perfil;
 import br.com.ifba.perfil.repository.PerfilRepository;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 /**
  *
  * @author edina
  */
+@RequiredArgsConstructor
 @Service
 public class PerfilService implements PerfilIService {
     private final PerfilRepository repository;
     
-    public PerfilService(PerfilRepository repository) {
-        this.repository = repository;
-    }
 
     @Override
     public void save(Perfil perfil) {

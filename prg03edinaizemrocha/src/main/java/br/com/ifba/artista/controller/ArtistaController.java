@@ -8,19 +8,18 @@ import br.com.ifba.artista.entity.Artista;
 import br.com.ifba.artista.service.ArtistaIService;
 import br.com.ifba.obra.entity.CategoriaObra;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author edina
  */
+@RequiredArgsConstructor
 @Controller
 public class ArtistaController implements ArtistaIController {
     private final ArtistaIService service;
-    
-    public ArtistaController(ArtistaIService service) {
-        this.service = service;
-    }
+
     @Override
     public void save(Artista artista) {
         service.save(artista);

@@ -10,11 +10,13 @@ import br.com.ifba.usuario.view.TelaCadastroUsuario;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.interfaces.Autenticavel;
 import javax.swing.JOptionPane;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 /**
  *
  * @author edina
  */
+@Slf4j
 @Component
 public class TelaLogin extends javax.swing.JFrame {
     
@@ -176,8 +178,10 @@ public class TelaLogin extends javax.swing.JFrame {
         try {
             Usuario usuario = usuarioController.findByLogin(loginDigitado);
             autenticado = usuario != null && processar(usuario, loginDigitado, senhaDigitada);
+        log.info("tentativa de login: {} -> {}", loginDigitado, autenticado ? "liberado" : "negado");
         } catch (org.springframework.dao.DataAccessException
                  | org.springframework.transaction.TransactionException e) {
+            log.error("falha ao consultar o banco", e);
             JOptionPane.showMessageDialog(this,
                 "Não foi possível consultar o banco de dados.", "Erro", JOptionPane.ERROR_MESSAGE);
             return;

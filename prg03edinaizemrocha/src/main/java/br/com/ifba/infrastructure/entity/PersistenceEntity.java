@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
+import lombok.Getter;
 
 /**
  *
@@ -17,12 +18,10 @@ import jakarta.persistence.MappedSuperclass;
 public class PersistenceEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Getter
     private long id;
 
-    public long getId() {
-        return id;
-    }
-
+    // O id só tem @Getter, mas os fakes dos testes chamam setId()
     public void setId(long id) {
         this.id = id;
     }

@@ -14,13 +14,14 @@ import javax.swing.JOptionPane;
 import br.com.ifba.usuario.validar.ValidadorUsuario;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.exception.UsuarioInvalidoException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 
 /**
  *
  * @author edina
  */
-
+@Slf4j
 public class TelaCadastroUsuario extends javax.swing.JFrame {
     
     private final UsuarioIController usuarioController;
@@ -318,6 +319,7 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
                 );
             } catch (org.springframework.dao.DataAccessException
                     | org.springframework.transaction.TransactionException e) {
+                log.error("falha ao salvar", e);
                 JOptionPane.showMessageDialog(
                     this,
                     "Não foi possível salvar. Verifique os dados e a conexão com o banco.",
