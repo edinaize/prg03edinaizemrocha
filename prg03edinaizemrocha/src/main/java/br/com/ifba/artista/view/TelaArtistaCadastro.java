@@ -11,11 +11,13 @@ import br.com.ifba.usuario.exception.UsuarioInvalidoException;
 import br.com.ifba.usuario.view.TelaUsuarioListar;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  *
  * @author edina
  */
+@Slf4j
 public class TelaArtistaCadastro extends JFrame {
     // Controller responsável pelo acesso aos dados do artista
     private final UsuarioIController usuarioController;
@@ -159,6 +161,7 @@ public class TelaArtistaCadastro extends JFrame {
 
         } catch (org.springframework.dao.DataAccessException
                 | org.springframework.transaction.TransactionException e) {
+            log.error("falha ao salvar", e);
             JOptionPane.showMessageDialog(
                 this,
                 "Não foi possível salvar. Verifique os dados (login e e-mail não podem se repetir) e a conexão com o banco.",

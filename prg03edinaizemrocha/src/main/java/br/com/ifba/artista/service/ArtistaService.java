@@ -12,12 +12,14 @@ import br.com.ifba.usuario.exception.UsuarioInvalidoException;
 import br.com.ifba.usuario.service.UsuarioIService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /**
  *
  * @author edina
  */
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class ArtistaService implements ArtistaIService {
@@ -34,8 +36,10 @@ public class ArtistaService implements ArtistaIService {
     
     @Override
     public void save(Artista artista) {
+        log.info("Salvando artista: {}", artista.getLogin());
         validar(artista);
         repository.save(artista);
+        log.info("Artista cadastrado");
     }
 
     @Override
