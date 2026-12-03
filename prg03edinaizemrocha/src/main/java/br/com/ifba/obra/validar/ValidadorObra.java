@@ -30,4 +30,8 @@ public class ValidadorObra {
     public static boolean descricaoValida(String descricao) {
         return descricao == null || descricao.length() <= 1000;
     }
+    // Verifica se o título foi informado
+    public static boolean tituloValido(String titulo) {
+        return titulo != null && !titulo.trim().isEmpty();
+    }
 }

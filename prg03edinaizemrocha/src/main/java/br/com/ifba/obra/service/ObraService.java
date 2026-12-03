@@ -6,7 +6,10 @@ package br.com.ifba.obra.service;
 
 import br.com.ifba.obra.entity.CategoriaObra;
 import br.com.ifba.obra.entity.Obra;
+import br.com.ifba.obra.entity.StatusObra;
+import br.com.ifba.obra.exception.ObraInvalidaException;
 import br.com.ifba.obra.repository.ObraRepository;
+import br.com.ifba.obra.validar.ValidadorObra;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,13 +23,32 @@ import org.springframework.stereotype.Service;
 public class ObraService implements ObraIService {
     private final ObraRepository repository;
 
+    private void validar(Obra obra) {
+        if (obra.getStatus() == null) obra.setStatus(StatusObra.RASCUNHO);
+        
+        if (!ValidadorObra.tituloValido(obra.getTitulo())) {
+            throw new ObraInvalidaException("Informe o título da obra.");
+        }
+        if (obra.getCategoria() == null) {
+            throw new ObraInvalidaException("Informe a categoria da obra.");
+        }
+        if (obra.getArtista() == null) {
+            throw new ObraInvalidaException("Somente artistas podem publicar obras.");
+        }
+        if (!ValidadorObra.descricaoValida(obra.getDescricao())) {
+            throw new ObraInvalidaException("A descrição deve ter no máximo 1000 caracteres.");
+        }
+    }
+
     @Override
     public void save(Obra obra) {
+        validar(obra);
         repository.save(obra);
     }
 
     @Override
     public Obra update(Obra obra) {
+        validar(obra);
         return repository.save(obra);
     }
 
@@ -49,4 +71,6 @@ public class ObraService implements ObraIService {
     public List<Obra> pesquisar(String termo, CategoriaObra categoria) {
         return repository.search(termo, categoria);
     }
+    
+    
 }
