@@ -16,6 +16,7 @@ import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 import java.util.Objects;
+import lombok.Getter;
 
 /**
  *
@@ -24,6 +25,7 @@ import java.util.Objects;
 @Entity
 @Table(name = "usuarios")
 @Inheritance(strategy = InheritanceType.JOINED)
+@Getter
 public class Usuario extends PersistenceEntity implements Autenticavel {
     
     @Column(nullable = false)
