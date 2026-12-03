@@ -11,21 +11,18 @@ import br.com.ifba.obra.entity.CategoriaObra;
 import br.com.ifba.usuario.exception.UsuarioInvalidoException;
 import br.com.ifba.usuario.service.UsuarioIService;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 /**
  *
  * @author edina
  */
+@RequiredArgsConstructor
 @Service
 public class ArtistaService implements ArtistaIService {
     private final ArtistaRepository repository;
     private final UsuarioIService usuarioService;
-    
-    public ArtistaService(ArtistaRepository repository, UsuarioIService usuarioService) {
-        this.repository = repository;
-        this.usuarioService = usuarioService;
-    }
 
     // Regras de negócio do artista (inclui as do usuário)
     private void validar(Artista artista) {

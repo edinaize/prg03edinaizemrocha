@@ -11,20 +11,18 @@ import br.com.ifba.usuario.exception.UsuarioInvalidoException;
 import br.com.ifba.usuario.repository.UsuarioRepository;
 import br.com.ifba.usuario.validar.ValidadorUsuario;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 /**
  *
  * @author edina
  */
+@RequiredArgsConstructor
 @Service
 public class UsuarioService implements UsuarioIService {
    
     private final UsuarioRepository repository;
-
-    public UsuarioService(UsuarioRepository repository) {
-        this.repository = repository;
-    }
     // Regras de negócio do usuário
     @Override
     public void validar(Usuario usuario) {

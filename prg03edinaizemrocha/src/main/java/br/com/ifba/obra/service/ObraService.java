@@ -8,19 +8,17 @@ import br.com.ifba.obra.entity.CategoriaObra;
 import br.com.ifba.obra.entity.Obra;
 import br.com.ifba.obra.repository.ObraRepository;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 /**
  *
  * @author edina
  */
+@RequiredArgsConstructor
 @Service
 public class ObraService implements ObraIService {
     private final ObraRepository repository;
-    
-    public ObraService(ObraRepository repository) {
-        this.repository = repository;
-    }
 
     @Override
     public void save(Obra obra) {

@@ -8,19 +8,17 @@ import br.com.ifba.usuario.entity.TipoPerfil;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.service.UsuarioIService;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author edina
  */
+@RequiredArgsConstructor
 @Controller
 public class UsuarioController implements UsuarioIController {
     private final UsuarioIService service;
-    
-    public UsuarioController(UsuarioIService service) {
-        this.service = service;
-    }
 
 @Override
     public void save(Usuario usuario) {
