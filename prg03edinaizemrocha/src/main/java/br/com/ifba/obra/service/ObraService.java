@@ -24,7 +24,6 @@ public class ObraService implements ObraIService {
     private final ObraRepository repository;
 
     private void validar(Obra obra) {
-        if (obra.getStatus() == null) obra.setStatus(StatusObra.RASCUNHO);
         
         if (!ValidadorObra.tituloValido(obra.getTitulo())) {
             throw new ObraInvalidaException("Informe o título da obra.");
@@ -37,6 +36,9 @@ public class ObraService implements ObraIService {
         }
         if (!ValidadorObra.descricaoValida(obra.getDescricao())) {
             throw new ObraInvalidaException("A descrição deve ter no máximo 1000 caracteres.");
+        }
+        if (obra.getStatus() == null){
+            obra.setStatus(StatusObra.RASCUNHO);
         }
     }
 
