@@ -39,7 +39,8 @@ public class UsuarioService implements UsuarioIService {
         if (ValidadorUsuario.contemPalavraProibida(usuario.getLogin())) {
             throw new UsuarioInvalidoException("Login contém palavra não permitida.");
         }
-        if (usuario.getId() == 0 && repository.existsByLogin(usuario.getLogin())) {
+        Usuario existente = repository.findByLogin(usuario.getLogin());
+        if (existente != null && existente.getId()!= usuario.getId()) {
             throw new UsuarioInvalidoException("Este login já está em uso.");
         }
         log.debug("senha forte: {}", ValidadorUsuario.senhaTemTamanhoMinimo(usuario.getSenha()));

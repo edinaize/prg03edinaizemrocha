@@ -23,7 +23,7 @@ public class ArtistaTest {
     @Test
     public void deveAdicionarObraNaLista() {
         Artista artista = new Artista();
-        Obra obra = new Obra(1, "Obra Teste");
+        Obra obra = new Obra("Obra Teste");
 
         artista.adicionarObra(obra);
 

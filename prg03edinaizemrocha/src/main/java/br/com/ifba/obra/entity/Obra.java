@@ -75,7 +75,7 @@ public class Obra extends PersistenceEntity{
     @Setter
     private Artista artista;
  
-    public Obra(int idObra, String titulo) {
+    public Obra(String titulo) {
         this.titulo = titulo;
         this.status = StatusObra.RASCUNHO;
     }
