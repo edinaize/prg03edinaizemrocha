@@ -15,7 +15,7 @@ public class ObraTest {
     
     @Test
     public void deveCriarObraComStatusRascunho() {
-        Obra obra = new Obra(1, "Obra Teste");
+        Obra obra = new Obra("Obra Teste");
 
         assertEquals(StatusObra.RASCUNHO, obra.getStatus());
     }

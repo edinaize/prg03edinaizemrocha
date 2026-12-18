@@ -89,7 +89,7 @@ public class Obra extends PersistenceEntity{
     @OneToMany(mappedBy = "obra", cascade = CascadeType.REMOVE)
     private final List<Comentario> comentarios = new ArrayList<>();
  
-    public Obra(int idObra, String titulo) {
+    public Obra(String titulo) {
         this.titulo = titulo;
         this.status = StatusObra.RASCUNHO;
     }

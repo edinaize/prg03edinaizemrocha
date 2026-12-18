@@ -104,4 +104,24 @@ public class UsuarioServiceTest {
         assertThrows(UsuarioInvalidoException.class, () -> service.save(repetido));
         assertEquals(1, repository.findAll().size());
     }
+    
+    @Test
+    void naoAtualizaComLoginDeOutroUsuario() {
+        service.save(usuarioValido());
+        Usuario ariana = usuarioValido();
+        ariana.setLogin("ariana");
+        ariana.setEmail("ariana@email.com");
+        service.save(ariana);
+
+        ariana.setLogin("maria");
+        assertThrows(UsuarioInvalidoException.class, () -> service.update(ariana));
+    }
+
+    @Test
+    void atualizaMantendoOProprioLogin() {
+        Usuario u = usuarioValido();
+        service.save(u);
+        u.setNome("Maria Silva");
+        assertDoesNotThrow(() -> service.update(u));
+    }
 }
