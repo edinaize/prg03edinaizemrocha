@@ -55,22 +55,22 @@ public class ArtistaTest {
         assertTrue(artista.autenticar("bruno_artista", "senha123"));
     }
     
-    @Test
-    void processar_comUsuario_retornaTrue() {
+        @Test
+    void autenticar_comUsuario_retornaTrue() {
         Autenticavel pessoa = new Usuario("Ana", "ana", "senha123");
 
-        assertTrue(TelaLogin.processar(pessoa, "ana", "senha123"));
+        assertTrue(pessoa.autenticar("ana", "senha123"));
     }
 
     @Test
-    void processar_comArtista_retornaTrue() {
+    void autenticar_comArtista_retornaTrue() {
         Artista artista = new Artista("Bruno", "bruno_artista", "senha123");
 
         artista.setEstilo("Surrealismo");
 
         Autenticavel pessoa = artista;
 
-        assertTrue(TelaLogin.processar(pessoa, "bruno_artista", "senha123"));
+        assertTrue(pessoa.autenticar("bruno_artista", "senha123"));
     }
 
     @Test
@@ -86,5 +86,12 @@ public class ArtistaTest {
     @Test
     void estiloValido_soEspacos_retornaFalse() {
         assertFalse(ValidadorArtista.estiloValido("   "));
+    }
+    
+    @Test
+    void autenticar_comSenhaErrada_retornaFalse() {
+        Autenticavel pessoa = new Usuario("Ana", "ana", "senha123");
+
+        assertFalse(pessoa.autenticar("ana", "errada"));
     }
 }

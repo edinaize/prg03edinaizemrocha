@@ -8,6 +8,7 @@ import br.com.ifba.artista.controller.ArtistaIController;
 import br.com.ifba.artista.entity.Artista;
 import br.com.ifba.artista.view.TelaArtistaCadastro;
 import br.com.ifba.login.view.TelaLogin;
+import br.com.ifba.perfil.view.TelaPerfilCriar;
 import br.com.ifba.usuario.controller.UsuarioIController;
 import br.com.ifba.usuario.entity.TipoPerfil;
 import javax.swing.JOptionPane;
@@ -27,6 +28,7 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
     private final UsuarioIController usuarioController;
     private final ArtistaIController artistaController;
     private Usuario usuarioEdicao = null;
+    private Runnable voltarPerfil;
     
     /**
      * Creates new form TelaCadastroUsuario
@@ -41,10 +43,12 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
         initComponents();
     }
     
-    public TelaCadastroUsuario(UsuarioIController controller, ArtistaIController artistaController, Usuario usuario) {
+    public TelaCadastroUsuario(UsuarioIController controller, ArtistaIController artistaController,
+            Usuario usuario, Runnable voltarPerfil) {
         this(controller, artistaController);
         
         usuarioEdicao = usuario;
+        this.voltarPerfil = voltarPerfil;
 
         lblTitulo.setText("Editar usuário:");
         btnCadastrar.setText("Salvar alterações");
@@ -247,7 +251,6 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        // Captura os dados digitados
         String nome = txtNome.getText();
         String tipoPerfil = cmbTipoPerfil.getSelectedItem().toString();
         String genero = cmbGenero.getSelectedItem().toString();
@@ -259,7 +262,7 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
         String confirmarSenha = new String(txtConfirmarSenha.getPassword());
 
         // Valida os dados preenchidos pelo usuário antes de realizar o cadastro
-        if (genero.equals("Selecione")) {
+        if (genero.equals("Selecione") || tipoPerfil.equals("Selecione")) {
 
             JOptionPane.showMessageDialog(this, "Preencha todos os campos.", "Erro", JOptionPane.ERROR_MESSAGE);
 
@@ -270,7 +273,8 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
         } else {
 
             try {
-                
+                usuarioController.validarConfirmacaoSenha(senha, confirmarSenha);
+
                 boolean editando = usuarioEdicao != null;
                 Usuario usuario;
                 
@@ -310,15 +314,21 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
                     JOptionPane.INFORMATION_MESSAGE
                 );
 
-                abrirListagem();
+                if (editando) {
+                    abrirListagem();
+                } else {
+                    // usuário novo: próximo passo é criar o perfil
+                    new TelaPerfilCriar(usuario, TelaLogin.getInstancia().getPerfilController()).setVisible(true);
+                    this.dispose();
+                }
+
 
             } catch (UsuarioInvalidoException e) {
                 JOptionPane.showMessageDialog(
                     this, e.getMessage(), "Dados inválidos",
                     JOptionPane.ERROR_MESSAGE
                 );
-            } catch (org.springframework.dao.DataAccessException
-                    | org.springframework.transaction.TransactionException e) {
+            } catch (RuntimeException e) {
                 log.error("falha ao salvar", e);
                 JOptionPane.showMessageDialog(
                     this,
@@ -326,25 +336,26 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
                     "Erro ao salvar",
                     JOptionPane.ERROR_MESSAGE
                 );
-            } catch (RuntimeException e) {
-                JOptionPane.showMessageDialog(
-                    this,
-                    "Ocorreu um erro ao salvar o usuário: " + e.getMessage(),
-                    "Erro",
-                    JOptionPane.ERROR_MESSAGE
-                );
             }
-        }   
+        }
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void abrirListagem() {
-        new TelaUsuarioListar(usuarioController, artistaController).setVisible(true);
+            new TelaUsuarioListar(
+            usuarioController,
+            artistaController,
+            usuarioEdicao.getId(),
+            () -> {
+                TelaLogin.getInstancia().setVisible(true);
+            }
+        ).setVisible(true);
+
         this.dispose();
     }
     
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         // Abre a tela de login
-        TelaLogin telaLogin = new TelaLogin(usuarioController, artistaController);
+        TelaLogin telaLogin = TelaLogin.getInstancia();
         telaLogin.setVisible(true);
         
         // Fecha a tela de cadastro

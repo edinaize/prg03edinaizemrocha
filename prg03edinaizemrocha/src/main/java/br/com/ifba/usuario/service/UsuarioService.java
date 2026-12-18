@@ -84,6 +84,27 @@ public class UsuarioService implements UsuarioIService {
         return usuario;
     }
 
+        @Override
+    public Usuario autenticar(String login, String senha) {
+        if (!ValidadorUsuario.camposPreenchidos(login, senha)) {
+            throw new UsuarioInvalidoException("Informe o login e a senha.");
+        }
+        Usuario usuario = repository.findByLogin(login);
+        if (usuario == null || !usuario.autenticar(login, senha)) {
+            log.warn("tentativa de login negada: {}", login);
+            throw new UsuarioInvalidoException("Acesso negado. Login ou senha incorretos.");
+        }
+        log.info("login liberado: {}", login);
+        return usuario;
+    }
+
+    @Override
+    public void validarConfirmacaoSenha(String senha, String confirmarSenha) {
+        if (!ValidadorUsuario.senhasConferem(senha, confirmarSenha)) {
+            throw new UsuarioInvalidoException("As senhas não coincidem.");
+        }
+    }
+    
     @Override
     public List<Usuario> buscarPorNome(String nome) {
         return repository.findByNomeContainingIgnoreCase(nome);

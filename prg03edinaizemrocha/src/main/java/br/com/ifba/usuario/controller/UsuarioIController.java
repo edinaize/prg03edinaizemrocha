@@ -19,6 +19,8 @@ public interface UsuarioIController {
     Usuario findById(Long id);
     List<Usuario> findAll();
     Usuario findByLogin(String login);
+    Usuario autenticar(String login, String senha);
+    void validarConfirmacaoSenha(String senha, String confirmarSenha);
     List<Usuario> findByNome(String nome);
     // UsuarioIService e UsuarioIController
     void validar(Usuario usuario);

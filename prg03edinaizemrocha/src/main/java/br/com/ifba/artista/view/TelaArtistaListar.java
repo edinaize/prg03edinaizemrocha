@@ -14,8 +14,6 @@ import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
 
-
-@org.springframework.stereotype.Component
 public class TelaArtistaListar extends javax.swing.JFrame {
     // Controller responsável pelo acesso aos dados do usuário 
     private final UsuarioIController usuarioController;
@@ -77,8 +75,7 @@ public class TelaArtistaListar extends javax.swing.JFrame {
      private void carregarArtistas() {
         try {
             preencherTabela(artistaController.findAll());
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                     this, "Erro ao carregar artistas: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -115,8 +112,7 @@ public class TelaArtistaListar extends javax.swing.JFrame {
         try {
             // categoria nula = todas as categorias
             preencherTabela(artistaController.pesquisar(busca, null));
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                 this, "Erro ao buscar artistas: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -293,8 +289,7 @@ public class TelaArtistaListar extends javax.swing.JFrame {
                     artistaController.delete(id);
                     JOptionPane.showMessageDialog(this, "Artista removido com sucesso!");
                     pesquisarArtistas();
-                } catch (org.springframework.dao.DataAccessException
-                        | org.springframework.transaction.TransactionException e) {
+                } catch (RuntimeException e) {
                     JOptionPane.showMessageDialog(
                         this, "Erro ao remover artista: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
                 }

@@ -13,15 +13,20 @@ import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
 
-
 public class TelaUsuarioListar extends javax.swing.JFrame {
     // Controller responsável pelo acesso aos dados do usuário
     private final  UsuarioIController usuarioController;
     private final ArtistaIController artistaController;
+    private final Runnable voltarPerfil;
+    // Só o usuário logado pode aparecer (e ser editado/removido) nesta tela
+    private final long idUsuarioLogado;
     
-    public TelaUsuarioListar(UsuarioIController controller, ArtistaIController artistaController) {
+    public TelaUsuarioListar(UsuarioIController controller, ArtistaIController artistaController,
+            long idUsuarioLogado, Runnable voltarPerfil) {
         this.usuarioController = controller;
         this.artistaController = artistaController;
+        this.voltarPerfil = voltarPerfil;
+        this.idUsuarioLogado = idUsuarioLogado;
         initComponents();
         configurarTabela();
         carregarUsuarios();
@@ -75,9 +80,9 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
     // Busca os usuários cadastrados no banco.
     private void carregarUsuarios() {
         try {
-            preencherTabela(usuarioController.findAll());
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+            Usuario logado = usuarioController.findById(idUsuarioLogado);
+            preencherTabela(logado == null ? List.of() : List.of(logado));
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                     this, "Erro ao carregar usuários: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -112,9 +117,11 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
         }
 
         try {
-            preencherTabela(usuarioController.findByNome(busca));
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+            // a busca também só pode mostrar o usuário logado
+            preencherTabela(usuarioController.findByNome(busca).stream()
+                    .filter(usuario -> usuario.getId() == idUsuarioLogado)
+                    .toList());
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                 this, "Erro ao buscar usuários: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -131,6 +138,7 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
         tblUsuarios = new javax.swing.JTable();
         jBuscar = new javax.swing.JButton();
         jBtcadastrar = new javax.swing.JButton();
+        Voltar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -207,6 +215,10 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
         jBtcadastrar.setText("Cadastrar Novo");
         jBtcadastrar.addActionListener(this::jBtcadastrarActionPerformed);
 
+        Voltar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        Voltar.setText("Voltar");
+        Voltar.addActionListener(this::VoltarActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -219,6 +231,8 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
                         .addGap(36, 36, 36)
                         .addComponent(jBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(Voltar)
+                        .addGap(26, 26, 26)
                         .addComponent(jBtcadastrar))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 800, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(39, 39, 39))
@@ -230,7 +244,8 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(TextBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jBuscar)
-                    .addComponent(jBtcadastrar))
+                    .addComponent(jBtcadastrar)
+                    .addComponent(Voltar))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 558, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(26, 26, 26))
@@ -261,7 +276,7 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
     }//GEN-LAST:event_TextBuscarActionPerformed
 
     private void jBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBuscarActionPerformed
-        
+
         pesquisarUsuarios();
     }//GEN-LAST:event_jBuscarActionPerformed
 
@@ -291,8 +306,7 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
                     usuarioController.delete(id);
                     JOptionPane.showMessageDialog(this, "Usuário removido com sucesso!");
                     pesquisarUsuarios();
-                } catch (org.springframework.dao.DataAccessException
-                        | org.springframework.transaction.TransactionException e) {
+                } catch (RuntimeException e) {
                     JOptionPane.showMessageDialog(
                         this, "Erro ao remover usuário: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
                 }
@@ -304,16 +318,27 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
             Usuario usuario = usuarioController.findById(id);
 
             if (usuario != null) {
-                TelaCadastroUsuario tela = new TelaCadastroUsuario(usuarioController, artistaController, usuario);
-                tela.setVisible(true);
-                this.dispose();
-            }
+            TelaCadastroUsuario tela = new TelaCadastroUsuario(usuarioController,artistaController,usuario,() -> {
+            this.setVisible(true);
+            carregarUsuarios();
+        }
+    );
+
+    tela.setVisible(true);
+    this.dispose();
+}
         } // TODO add your handling code here:
     }//GEN-LAST:event_tblUsuariosMouseClicked
+
+    private void VoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VoltarActionPerformed
+       voltarPerfil.run();
+        this.dispose();
+    }//GEN-LAST:event_VoltarActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField TextBuscar;
+    private javax.swing.JButton Voltar;
     private javax.swing.JButton jBtcadastrar;
     private javax.swing.JButton jBuscar;
     private javax.swing.JColorChooser jColorChooser1;

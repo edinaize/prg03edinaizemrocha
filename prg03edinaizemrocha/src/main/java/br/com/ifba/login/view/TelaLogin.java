@@ -5,9 +5,16 @@
 package br.com.ifba.login.view;
 
 import br.com.ifba.artista.controller.ArtistaIController;
+import br.com.ifba.comentario.controller.ComentarioIController;
+import br.com.ifba.curtida.controller.CurtidaIController;
+import br.com.ifba.obra.controller.ObraIController;
+import br.com.ifba.obra.view.TelaFeedObra;
+import br.com.ifba.seguidor.controller.SeguidorIController;
+import br.com.ifba.perfil.controller.PerfilIController;
 import br.com.ifba.usuario.controller.UsuarioIController;
 import br.com.ifba.usuario.view.TelaCadastroUsuario;
 import br.com.ifba.usuario.entity.Usuario;
+import br.com.ifba.usuario.exception.UsuarioInvalidoException;
 import br.com.ifba.usuario.interfaces.Autenticavel;
 import javax.swing.JOptionPane;
 import lombok.extern.slf4j.Slf4j;
@@ -16,21 +23,45 @@ import org.springframework.stereotype.Component;
  *
  * @author edina
  */
+@SuppressWarnings("serial")
 @Slf4j
 @Component
 public class TelaLogin extends javax.swing.JFrame {
     
     private final UsuarioIController usuarioController;
     private final ArtistaIController artistaController;
+    private final ObraIController obraController;
+    private final CurtidaIController curtidaController;
+    private final ComentarioIController comentarioController;
+    private final SeguidorIController seguidorController;
+    private final PerfilIController perfilController;
 
     /**
      * Creates new form tela
      * @param usuarioController
      * @param artistaController
+     * @param obraController
+     * @param curtidaController
+     * @param comentarioController
      */
-    public TelaLogin(UsuarioIController usuarioController, ArtistaIController artistaController) {
+    // Instância única criada pelo Spring, usada pelo botão Cancelar da tela de cadastro
+        private static TelaLogin instancia;
+
+        public static TelaLogin getInstancia() {
+            return instancia;
+        }
+        
+    public TelaLogin(UsuarioIController usuarioController, ArtistaIController artistaController, 
+            ObraIController obraController, CurtidaIController curtidaController,
+            ComentarioIController comentarioController, SeguidorIController seguidorController, PerfilIController perfilController) {
         this.usuarioController = usuarioController;
         this.artistaController = artistaController;
+        this.obraController = obraController;
+        this.curtidaController = curtidaController;
+        this.comentarioController = comentarioController;
+        this.seguidorController = seguidorController;
+        this.perfilController = perfilController;
+        instancia = this;
         initComponents();
         linkCadastro.setText("<html><u>Cadastre-se</u></html>");
     }
@@ -170,34 +201,26 @@ public class TelaLogin extends javax.swing.JFrame {
         
         String loginDigitado = txtLogin.getText();
         String senhaDigitada = new String(txtSenha.getPassword());
-        
-        
-        txtResultado.setText( "Login digitado: " + loginDigitado + "\n" + "Senha digitada: " + senhaDigitada);
-        
-        boolean autenticado;
+
         try {
-            Usuario usuario = usuarioController.findByLogin(loginDigitado);
-            autenticado = usuario != null && processar(usuario, loginDigitado, senhaDigitada);
-        log.info("tentativa de login: {} -> {}", loginDigitado, autenticado ? "liberado" : "negado");
-        } catch (org.springframework.dao.DataAccessException
-                 | org.springframework.transaction.TransactionException e) {
+            // A regra de autenticação fica no service; a tela só mostra o resultado
+            Usuario usuario = usuarioController.autenticar(loginDigitado, senhaDigitada);
+
+            JOptionPane.showMessageDialog(this, "Acesso liberado!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+            // Abre o feed com o usuário que acabou de entrar
+            new TelaFeedObra(usuario, usuarioController, artistaController, obraController,
+                    curtidaController, comentarioController, seguidorController).setVisible(true);
+            this.dispose();
+
+        } catch (UsuarioInvalidoException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+        } catch (RuntimeException e) {
             log.error("falha ao consultar o banco", e);
             JOptionPane.showMessageDialog(this,
                 "Não foi possível consultar o banco de dados.", "Erro", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        
-        if (autenticado) {JOptionPane.showMessageDialog(this, "Acesso liberado!","Sucesso", JOptionPane.INFORMATION_MESSAGE);
-        
-        } else {JOptionPane.showMessageDialog(this,"Acesso negado. Login ou senha incorretos.","Erro", JOptionPane.ERROR_MESSAGE);
-        
         }
     }//GEN-LAST:event_btnEntrarActionPerformed
 
-    // Processa a autenticação pelo tipo geral
-    public static boolean processar(Autenticavel pessoa, String login, String senha) {
-        return pessoa.autenticar(login, senha);
-    }
     
     private void txtLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtLoginActionPerformed
         // TODO add your handling code here:
@@ -228,4 +251,23 @@ public class TelaLogin extends javax.swing.JFrame {
     private javax.swing.JTextArea txtResultado;
     private javax.swing.JPasswordField txtSenha;
     // End of variables declaration//GEN-END:variables
+
+    public PerfilIController getPerfilController() {
+        return perfilController;
+    }
+    
+    // Volta para o login, limpa os campos e mostra a tela de novo
+    public void exibir() {
+        txtLogin.setText("");
+        txtSenha.setText("");
+        txtResultado.setText("");
+        setVisible(true);
+        txtLogin.requestFocusInWindow();
+    }
+
+    // Abre o feed para o usuário informado (usado no login e depois de criar o perfil)
+    public void abrirFeed(Usuario usuario) {
+        new TelaFeedObra(usuario, usuarioController, artistaController, obraController,
+                curtidaController, comentarioController, seguidorController).setVisible(true);
+    }
 }

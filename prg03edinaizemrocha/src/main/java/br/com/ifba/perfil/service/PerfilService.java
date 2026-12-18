@@ -5,7 +5,9 @@
 package br.com.ifba.perfil.service;
 
 import br.com.ifba.perfil.entity.Perfil;
+import br.com.ifba.perfil.exception.PerfilInvalidoException;
 import br.com.ifba.perfil.repository.PerfilRepository;
+import br.com.ifba.perfil.validar.ValidadorPerfil;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -19,14 +21,29 @@ import org.springframework.stereotype.Service;
 public class PerfilService implements PerfilIService {
     private final PerfilRepository repository;
     
+     private void validar(Perfil perfil) {
+        if (perfil.getUsuario() == null) {
+            throw new PerfilInvalidoException("Informe o usuário dono do perfil.");
+        }
+        if (!ValidadorPerfil.biografiaValida(perfil.getBiografia())) {
+            throw new PerfilInvalidoException("A biografia deve ter no máximo 1000 caracteres.");
+        }
+        // Cada usuário (ou artista) possui no máximo um perfil
+        Perfil existente = repository.findByUsuarioId(perfil.getUsuario().getId());
+        if (existente != null && existente.getId() != perfil.getId()) {
+            throw new PerfilInvalidoException("Este usuário já possui um perfil.");
+        }
+    }
 
     @Override
     public void save(Perfil perfil) {
+        validar(perfil);
         repository.save(perfil);
     }
 
     @Override
     public Perfil update(Perfil perfil) {
+        validar(perfil);
         return repository.save(perfil);
     }
 

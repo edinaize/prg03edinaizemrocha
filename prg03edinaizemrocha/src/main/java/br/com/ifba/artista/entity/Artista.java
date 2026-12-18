@@ -43,10 +43,11 @@ public class Artista extends Usuario {
     @Getter 
     @Setter
     private String estilo;
-    
+
     @Getter 
     @Setter
     private String localizacao;
+
  
     // Lista de obras do artista
     @OneToMany(mappedBy = "artista", cascade = CascadeType.REMOVE)

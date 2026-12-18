@@ -13,8 +13,8 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import jakarta.persistence.Transient;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -78,7 +78,7 @@ public class Usuario extends PersistenceEntity implements Autenticavel {
     private TipoPerfil tipoPerfil = TipoPerfil.USUARIO;
     
     // Perfil associado ao usuário
-    @Transient
+    @OneToOne(mappedBy = "usuario", cascade = jakarta.persistence.CascadeType.REMOVE)
     @Getter
     @Setter
     private Perfil perfil;

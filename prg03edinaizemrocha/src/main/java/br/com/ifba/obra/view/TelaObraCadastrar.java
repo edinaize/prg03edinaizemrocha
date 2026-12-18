@@ -4,19 +4,61 @@
  */
 package br.com.ifba.obra.view;
 
+import br.com.ifba.artista.entity.Artista;
+import br.com.ifba.obra.controller.ObraIController;
+import br.com.ifba.obra.entity.CategoriaObra;
+import br.com.ifba.obra.entity.Obra;
+import br.com.ifba.obra.entity.StatusObra;
+import br.com.ifba.obra.exception.ObraInvalidaException;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author edina
  */
+@SuppressWarnings("serial")
 public class TelaObraCadastrar extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaObraCadastrar.class.getName());
+    private final ObraIController obraController;
+    private final Artista artista;
+    // Obra que está sendo editada (null = obra nova)
+    private final Obra obraEdicao;
+    private final Runnable voltarPerfil;
 
-    /**
-     * Creates new form TelaObraCadastrar
-     */
-    public TelaObraCadastrar() {
+    public TelaObraCadastrar(ObraIController obraController, Artista artista, Runnable voltarPerfil) {
+        this(obraController, artista, null, voltarPerfil);
+    }
+
+    public TelaObraCadastrar(ObraIController obraController, Artista artista, Obra obra, Runnable voltarPerfil) {
+        this.voltarPerfil = voltarPerfil;
+        this.obraController = obraController;
+        this.artista = artista;
+        this.obraEdicao = obra;
         initComponents();
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+        // O combo usa as categorias do enum, na mesma ordem (índice = ordinal)
+        String[] categorias = new String[CategoriaObra.values().length];
+        for (CategoriaObra c : CategoriaObra.values()) {
+            categorias[c.ordinal()] = c.getDescricao();
+        }
+        jComboBoxCategoria.setModel(new DefaultComboBoxModel<>(categorias));
+        jButton2.addActionListener(e -> voltar());
+
+        if (obra != null) {
+            jLabel1.setText("Editar Obra");
+            jButtonPublicar.setText("Salvar alterações");
+            jTextTitulo.setText(obra.getTitulo());
+            jTextAreaDescricao.setText(obra.getDescricao());
+            jComboBoxCategoria.setSelectedIndex(obra.getCategoria().ordinal());
+        }
+    }
+
+    // Volta para a lista de obras do artista
+    private void voltar() {
+        new TelaObraListar(obraController, artista, voltarPerfil).setVisible(true);
+        this.dispose();
     }
 
     /**
@@ -31,14 +73,55 @@ public class TelaObraCadastrar extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
+        jComboBoxCategoria = new javax.swing.JComboBox<>();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTextTitulo = new javax.swing.JTextPane();
+        jLabel4 = new javax.swing.JLabel();
+        jButtonPublicar = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTextAreaDescricao = new javax.swing.JTextArea();
+        jLabel5 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jTextPane1 = new javax.swing.JTextPane();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("jLabel1");
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 102, 102));
+        jLabel1.setText("Publicar Obra");
 
-        jLabel2.setText("Categoria");
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel2.setText("Categoria:");
 
-        jLabel3.setText("Técnica");
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel3.setText("Título:");
+
+        jComboBoxCategoria.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jComboBoxCategoria.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pintura", "Desenho", "Ilustração", "Escultura", "Fotografia", "Arte digital", "Gravura", "Colagem", "Cerâmica", "Arte têxtil", "Grafite", "Outros" }));
+
+        jTextTitulo.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jScrollPane1.setViewportView(jTextTitulo);
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel4.setText("Descrição:");
+
+        jButtonPublicar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jButtonPublicar.setText("Publicar");
+        jButtonPublicar.addActionListener(this::jButtonPublicarActionPerformed);
+
+        jButton2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jButton2.setText("Cancelar");
+
+        jTextAreaDescricao.setColumns(20);
+        jTextAreaDescricao.setRows(5);
+        jScrollPane2.setViewportView(jTextAreaDescricao);
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel5.setText("Técnica:");
+
+        jTextPane1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jScrollPane3.setViewportView(jTextPane1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -47,54 +130,111 @@ public class TelaObraCadastrar extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(31, 31, 31)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(305, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel1)
+                            .addComponent(jButton2))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jButtonPublicar)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.LEADING))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 23, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(jScrollPane1)
+                                .addComponent(jScrollPane3)
+                                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jComboBoxCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap(76, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(30, 30, 30)
                 .addComponent(jLabel1)
-                .addGap(37, 37, 37)
-                .addComponent(jLabel2)
+                .addGap(34, 34, 34)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(jComboBoxCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(30, 30, 30)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel3)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(30, 30, 30)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5))
                 .addGap(33, 33, 33)
-                .addComponent(jLabel3)
-                .addContainerGap(152, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel4)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jButton2)
+                            .addComponent(jButtonPublicar))
+                        .addGap(23, 23, 23))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(86, Short.MAX_VALUE))))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void jButtonPublicarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonPublicarActionPerformed
+        String titulo = jTextTitulo.getText().trim();
+        String descricao = jTextAreaDescricao.getText().trim();
+        CategoriaObra categoria = CategoriaObra.values()[jComboBoxCategoria.getSelectedIndex()];
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new TelaObraCadastrar().setVisible(true));
-    }
+        try {
+            boolean novo = obraEdicao == null;
+            Obra obra = novo ? new Obra() : obraEdicao;
+            obra.setTitulo(titulo);
+            obra.setDescricao(descricao.isEmpty() ? null : descricao);
+            obra.setCategoria(categoria);
+
+            if (novo) {
+                obra.setArtista(artista);
+                obra.setStatus(StatusObra.PUBLICADA);
+                obraController.save(obra);
+            } else {
+                obraController.update(obra);
+            }
+
+            JOptionPane.showMessageDialog(this,
+                novo ? "Obra publicada com sucesso!" : "Obra atualizada com sucesso!",
+                "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+            voltar();
+
+        } catch (ObraInvalidaException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Dados inválidos", JOptionPane.ERROR_MESSAGE);
+        } catch (RuntimeException e) {
+            JOptionPane.showMessageDialog(this,
+                "Não foi possível salvar a obra. Verifique a conexão com o banco.",
+                "Erro ao salvar", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_jButtonPublicarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButtonPublicar;
+    private javax.swing.JComboBox<String> jComboBoxCategoria;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JTextArea jTextAreaDescricao;
+    private javax.swing.JTextPane jTextPane1;
+    private javax.swing.JTextPane jTextTitulo;
     // End of variables declaration//GEN-END:variables
 }
