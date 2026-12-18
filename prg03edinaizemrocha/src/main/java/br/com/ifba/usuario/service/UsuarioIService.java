@@ -19,8 +19,10 @@ public interface UsuarioIService {
     Usuario findById(Long id);
     List<Usuario> findAll();
     Usuario findByLogin(String login);
+    Usuario autenticar(String login, String senha);
+    void validarConfirmacaoSenha(String senha, String confirmarSenha);
     List<Usuario> buscarPorNome(String nome);
-    // UsuarioIService e UsuarioIController
+    
     void validar(Usuario usuario);
     Usuario criarUsuario(TipoPerfil tipo, String nome, String login, String senha);
     void preencherDadosPessoais(Usuario usuario, String genero,

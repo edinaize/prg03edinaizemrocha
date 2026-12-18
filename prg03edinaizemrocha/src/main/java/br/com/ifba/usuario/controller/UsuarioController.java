@@ -49,6 +49,16 @@ public class UsuarioController implements UsuarioIController {
     public Usuario findByLogin(String login) {
         return service.findByLogin(login);
     }
+    
+    @Override
+    public Usuario autenticar(String login, String senha) {
+        return service.autenticar(login, senha);
+    }
+
+    @Override
+    public void validarConfirmacaoSenha(String senha, String confirmarSenha) {
+        service.validarConfirmacaoSenha(senha, confirmarSenha);
+    }
 
     @Override
     public List<Usuario> findByNome(String nome) {

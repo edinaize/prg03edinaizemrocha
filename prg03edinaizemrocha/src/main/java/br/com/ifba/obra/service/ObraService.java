@@ -89,4 +89,14 @@ public class ObraService implements ObraIService {
                 ? repository.feed(filtro)
                 : repository.feedPorCategoria(filtro, categoria);
     }
+        @Override
+    public List<Obra> listarPorArtista(long artistaId) {
+        return repository.listarPorArtista(artistaId);
+    }
+
+    @Override
+    public List<Obra> pesquisarPorArtista(long artistaId, String termo) {
+        String filtro = (termo == null) ? "" : termo.trim();
+        return repository.pesquisarPorArtista(artistaId, filtro);
+    }
 }

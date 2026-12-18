@@ -251,7 +251,7 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-       String nome = txtNome.getText();
+        String nome = txtNome.getText();
         String tipoPerfil = cmbTipoPerfil.getSelectedItem().toString();
         String genero = cmbGenero.getSelectedItem().toString();
         String dataNascimento = txtDataNascimento.getText();
@@ -273,7 +273,8 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
         } else {
 
             try {
-                
+                usuarioController.validarConfirmacaoSenha(senha, confirmarSenha);
+
                 boolean editando = usuarioEdicao != null;
                 Usuario usuario;
                 
@@ -327,20 +328,12 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
                     this, e.getMessage(), "Dados inválidos",
                     JOptionPane.ERROR_MESSAGE
                 );
-            } catch (org.springframework.dao.DataAccessException
-                    | org.springframework.transaction.TransactionException e) {
+            } catch (RuntimeException e) {
                 log.error("falha ao salvar", e);
                 JOptionPane.showMessageDialog(
                     this,
                     "Não foi possível salvar. Verifique os dados e a conexão com o banco.",
                     "Erro ao salvar",
-                    JOptionPane.ERROR_MESSAGE
-                );
-            } catch (RuntimeException e) {
-                JOptionPane.showMessageDialog(
-                    this,
-                    "Ocorreu um erro ao salvar o usuário: " + e.getMessage(),
-                    "Erro",
                     JOptionPane.ERROR_MESSAGE
                 );
             }

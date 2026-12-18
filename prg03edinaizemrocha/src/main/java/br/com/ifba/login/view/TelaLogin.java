@@ -14,6 +14,7 @@ import br.com.ifba.perfil.controller.PerfilIController;
 import br.com.ifba.usuario.controller.UsuarioIController;
 import br.com.ifba.usuario.view.TelaCadastroUsuario;
 import br.com.ifba.usuario.entity.Usuario;
+import br.com.ifba.usuario.exception.UsuarioInvalidoException;
 import br.com.ifba.usuario.interfaces.Autenticavel;
 import javax.swing.JOptionPane;
 import lombok.extern.slf4j.Slf4j;
@@ -200,39 +201,26 @@ public class TelaLogin extends javax.swing.JFrame {
         
         String loginDigitado = txtLogin.getText();
         String senhaDigitada = new String(txtSenha.getPassword());
-        
-        
-        txtResultado.setText( "Login digitado: " + loginDigitado + "\n" + "Senha digitada: " + senhaDigitada);
-        
-        boolean autenticado;
-        Usuario usuario = null;
+
         try {
-            usuario = usuarioController.findByLogin(loginDigitado);
-            autenticado = usuario != null && processar(usuario, loginDigitado, senhaDigitada);
-        log.info("tentativa de login: {} -> {}", loginDigitado, autenticado ? "liberado" : "negado");
-        } catch (org.springframework.dao.DataAccessException
-                 | org.springframework.transaction.TransactionException e) {
-            log.error("falha ao consultar o banco", e);
-            JOptionPane.showMessageDialog(this,
-                "Não foi possível consultar o banco de dados.", "Erro", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        
-        if (autenticado) {JOptionPane.showMessageDialog(this, "Acesso liberado!","Sucesso", JOptionPane.INFORMATION_MESSAGE);
+            // A regra de autenticação fica no service; a tela só mostra o resultado
+            Usuario usuario = usuarioController.autenticar(loginDigitado, senhaDigitada);
+
+            JOptionPane.showMessageDialog(this, "Acesso liberado!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
             // Abre o feed com o usuário que acabou de entrar
             new TelaFeedObra(usuario, usuarioController, artistaController, obraController,
                     curtidaController, comentarioController, seguidorController).setVisible(true);
             this.dispose();
-            
-        } else {JOptionPane.showMessageDialog(this,"Acesso negado. Login ou senha incorretos.","Erro", JOptionPane.ERROR_MESSAGE);
-        
+
+        } catch (UsuarioInvalidoException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+        } catch (RuntimeException e) {
+            log.error("falha ao consultar o banco", e);
+            JOptionPane.showMessageDialog(this,
+                "Não foi possível consultar o banco de dados.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnEntrarActionPerformed
 
-    // Processa a autenticação pelo tipo geral
-    public static boolean processar(Autenticavel pessoa, String login, String senha) {
-        return pessoa.autenticar(login, senha);
-    }
     
     private void txtLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtLoginActionPerformed
         // TODO add your handling code here:

@@ -54,4 +54,14 @@ public class ObraController implements ObraIController {
     public List<Obra> listarFeed(String termo, CategoriaObra categoria) {
         return service.listarFeed(termo, categoria);
     }
+    
+        @Override
+    public List<Obra> listarPorArtista(long artistaId) {
+        return service.listarPorArtista(artistaId);
+    }
+
+    @Override
+    public List<Obra> pesquisarPorArtista(long artistaId, String termo) {
+        return service.pesquisarPorArtista(artistaId, termo);
+    }
 }

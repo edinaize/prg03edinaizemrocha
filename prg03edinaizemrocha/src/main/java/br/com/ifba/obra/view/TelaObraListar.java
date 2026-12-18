@@ -75,9 +75,8 @@ public class TelaObraListar extends javax.swing.JFrame {
 
     private void carregarObras() {
         try {
-            preencherTabela(obraController.findAll());
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+            preencherTabela(obraController.listarPorArtista(artista.getId()));
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                     this, "Erro ao carregar obras: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -89,9 +88,6 @@ public class TelaObraListar extends javax.swing.JFrame {
         modelo.setRowCount(0);
 
         for (Obra obra : obras) {
-            if (obra.getArtista().getId() != artista.getId()) {
-                continue;
-            }
             modelo.addRow(new Object[]{
                 obra.getTitulo(),
                 obra.getCategoria().getDescricao(),
@@ -114,9 +110,8 @@ public class TelaObraListar extends javax.swing.JFrame {
 
         try {
             // categoria nula = todas as categorias
-            preencherTabela(obraController.pesquisar(busca, null));
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+            preencherTabela(obraController.pesquisarPorArtista(artista.getId(), busca));
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                 this, "Erro ao buscar obras: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -301,8 +296,7 @@ public class TelaObraListar extends javax.swing.JFrame {
                     obraController.delete(id);
                     JOptionPane.showMessageDialog(this, "Obra removida com sucesso!");
                     pesquisarObras();
-                } catch (org.springframework.dao.DataAccessException
-                        | org.springframework.transaction.TransactionException e) {
+                } catch (RuntimeException e) {
                     JOptionPane.showMessageDialog(
                         this, "Erro ao remover obra: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
                 }

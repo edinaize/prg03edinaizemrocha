@@ -28,19 +28,31 @@ public interface ObraRepository extends JpaRepository<Obra, Long> {
                                   @Param("categoria") CategoriaObra categoria);
 
     // Feed: só obras publicadas, buscando pelo título da obra OU pelo nome do artista
-@Query("select o from Obra o "
-     + "where o.status = br.com.ifba.obra.entity.StatusObra.PUBLICADA "
-     + "and (lower(o.titulo) like lower(concat('%', :termo, '%')) "
-     + "     or lower(o.artista.nome) like lower(concat('%', :termo, '%'))) "
-     + "order by o.dataPublicacao desc, o.id desc")
-List<Obra> feed(@Param("termo") String termo);
+    @Query("select o from Obra o "
+         + "where o.status = br.com.ifba.obra.entity.StatusObra.PUBLICADA "
+         + "and (lower(o.titulo) like lower(concat('%', :termo, '%')) "
+         + "     or lower(o.artista.nome) like lower(concat('%', :termo, '%'))) "
+         + "order by o.dataPublicacao desc, o.id desc")
+    List<Obra> feed(@Param("termo") String termo);
 
-@Query("select o from Obra o "
-     + "where o.status = br.com.ifba.obra.entity.StatusObra.PUBLICADA "
-     + "and (lower(o.titulo) like lower(concat('%', :termo, '%')) "
-     + "     or lower(o.artista.nome) like lower(concat('%', :termo, '%'))) "
-     + "and o.categoria = :categoria "
-     + "order by o.dataPublicacao desc, o.id desc")
-List<Obra> feedPorCategoria(@Param("termo") String termo,
-                            @Param("categoria") CategoriaObra categoria);
+    @Query("select o from Obra o "
+         + "where o.status = br.com.ifba.obra.entity.StatusObra.PUBLICADA "
+         + "and (lower(o.titulo) like lower(concat('%', :termo, '%')) "
+         + "     or lower(o.artista.nome) like lower(concat('%', :termo, '%'))) "
+         + "and o.categoria = :categoria "
+         + "order by o.dataPublicacao desc, o.id desc")
+    List<Obra> feedPorCategoria(@Param("termo") String termo,
+                                @Param("categoria") CategoriaObra categoria);
+
+    @Query("select o from Obra o "
+         + "where o.artista.id = :artistaId "
+         + "order by o.id")
+    List<Obra> listarPorArtista(@Param("artistaId") long artistaId);
+
+    @Query("select o from Obra o "
+         + "where o.artista.id = :artistaId "
+         + "and lower(o.titulo) like lower(concat('%', :termo, '%')) "
+         + "order by o.id")
+    List<Obra> pesquisarPorArtista(@Param("artistaId") long artistaId,
+                                   @Param("termo") String termo);
 }

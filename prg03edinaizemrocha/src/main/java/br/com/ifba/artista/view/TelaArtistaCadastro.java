@@ -154,20 +154,12 @@ public class TelaArtistaCadastro extends JFrame {
            JOptionPane.showMessageDialog(
                 this, e.getMessage(), "Dados inválidos", JOptionPane.ERROR_MESSAGE);
 
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             log.error("falha ao salvar", e);
             JOptionPane.showMessageDialog(
                 this,
                 "Não foi possível salvar. Verifique os dados (login e e-mail não podem se repetir) e a conexão com o banco.",
                 "Erro ao salvar",
-                JOptionPane.ERROR_MESSAGE
-            );
-        } catch (RuntimeException e) {
-            JOptionPane.showMessageDialog(
-                this,
-                "Ocorreu um erro ao salvar o artista: " + e.getMessage(),
-                "Erro",
                 JOptionPane.ERROR_MESSAGE
             );
         }

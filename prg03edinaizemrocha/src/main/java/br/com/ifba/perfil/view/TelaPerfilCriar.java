@@ -163,8 +163,7 @@ public class TelaPerfilCriar extends javax.swing.JFrame {
 
         } catch (PerfilInvalidoException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Dados inválidos", JOptionPane.ERROR_MESSAGE);
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             log.error("falha ao salvar o perfil", e);
             JOptionPane.showMessageDialog(this, "Não foi possível salvar o perfil. Verifique a conexão com o banco.",
                     "Erro ao salvar", JOptionPane.ERROR_MESSAGE);

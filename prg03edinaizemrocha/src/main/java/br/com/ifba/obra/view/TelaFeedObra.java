@@ -68,35 +68,31 @@ public class TelaFeedObra extends javax.swing.JFrame {
         tblFeedObra.getTableHeader().setForeground(java.awt.Color.WHITE);
         tblFeedObra.getTableHeader().setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
         
-        // Ícone de lápis
-        tblFeedObra.getColumnModel().getColumn(5).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {
-            @Override
-            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
-                JLabel label = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-                label.setText("");
-                try {
-                    label.setIcon(new ImageIcon(getClass().getResource("/br/com/ifba/usuario/imagens/comentario(1).png")));
-                } catch (Exception e) {
-                }
-                label.setHorizontalAlignment(SwingConstants.CENTER);
-                return label;
-            }
-        });
+        
+        
+    // Ícone de coração na coluna CURTIR
+    tblFeedObra.getColumnModel().getColumn(4).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+            JLabel label = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+            label.setIcon(new ImageIcon(getClass().getResource("/br/com/ifba/usuario/imagens/heart.png")));
+            label.setHorizontalAlignment(SwingConstants.CENTER);
+            label.setIconTextGap(5);
+            return label;
+        }
+    });
 
-        // Ícone de lixo
-        tblFeedObra.getColumnModel().getColumn(4).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {
-            @Override
-            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
-                JLabel label = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-                label.setText("");
-                try {
-                    label.setIcon(new ImageIcon(getClass().getResource("/br/com/ifba/usuario/imagens/heart(2).png")));
-                } catch (Exception e) {
-                }
-                label.setHorizontalAlignment(SwingConstants.CENTER);
-                return label;
-            }
-        });
+    // Ícone de comentário na coluna COMENTAR
+    tblFeedObra.getColumnModel().getColumn(5).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+            JLabel label = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+            label.setIcon(new ImageIcon(getClass().getResource("/br/com/ifba/usuario/imagens/comentario.png")));
+            label.setHorizontalAlignment(SwingConstants.CENTER);
+            label.setIconTextGap(5);
+            return label;
+        }
+    });
 
         // Nome do artista parece um link: sublinhado e cursor de mão
         tblFeedObra.getColumnModel().getColumn(1).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {
@@ -134,8 +130,6 @@ public class TelaFeedObra extends javax.swing.JFrame {
         javax.swing.table.DefaultTableCellRenderer centro = new javax.swing.table.DefaultTableCellRenderer();
         centro.setHorizontalAlignment(SwingConstants.CENTER);
         tblFeedObra.getColumnModel().getColumn(3).setCellRenderer(centro);
-        tblFeedObra.getColumnModel().getColumn(4).setCellRenderer(centro);
-        tblFeedObra.getColumnModel().getColumn(5).setCellRenderer(centro);
 
         // Oculta, só guarda o id de cada linha
         tblFeedObra.getColumnModel().getColumn(6).setMinWidth(0);
@@ -150,7 +144,7 @@ public class TelaFeedObra extends javax.swing.JFrame {
         jBtcadastrar.setVisible(usuarioLogado instanceof Artista);
     }
 
-    // Abre o perfil do artista da obra da linha clicada (vale para qualquer usuário logado)
+    // Abre o perfil do artista da obra da linha clicada
     private void abrirPerfilDaLinha(int linha) {
         try {
             long id = ((Number) tblFeedObra.getValueAt(linha, 6)).longValue();
@@ -170,8 +164,7 @@ public class TelaFeedObra extends javax.swing.JFrame {
     private void carregarFeed() {
         try {
             preencherTabela(obraController.listarFeed(null, null));
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                     this, "Erro ao carregar o feed: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -208,8 +201,7 @@ public class TelaFeedObra extends javax.swing.JFrame {
         try {
             // categoria nula = todas as categorias
             preencherTabela(obraController.listarFeed(busca, null));
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                 this, "Erro ao buscar obras: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -221,8 +213,7 @@ public class TelaFeedObra extends javax.swing.JFrame {
             pesquisarFeed();
         } catch (CurtidaInvalidaException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Curtir", JOptionPane.WARNING_MESSAGE);
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                 this, "Erro ao curtir: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -256,8 +247,7 @@ public class TelaFeedObra extends javax.swing.JFrame {
             }
         } catch (ComentarioInvalidoException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Comentar", JOptionPane.WARNING_MESSAGE);
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                 this, "Erro ao comentar: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }

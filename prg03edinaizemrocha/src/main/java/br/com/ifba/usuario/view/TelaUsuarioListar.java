@@ -82,8 +82,7 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
         try {
             Usuario logado = usuarioController.findById(idUsuarioLogado);
             preencherTabela(logado == null ? List.of() : List.of(logado));
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                     this, "Erro ao carregar usuários: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -122,8 +121,7 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
             preencherTabela(usuarioController.findByNome(busca).stream()
                     .filter(usuario -> usuario.getId() == idUsuarioLogado)
                     .toList());
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                 this, "Erro ao buscar usuários: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -308,8 +306,7 @@ public class TelaUsuarioListar extends javax.swing.JFrame {
                     usuarioController.delete(id);
                     JOptionPane.showMessageDialog(this, "Usuário removido com sucesso!");
                     pesquisarUsuarios();
-                } catch (org.springframework.dao.DataAccessException
-                        | org.springframework.transaction.TransactionException e) {
+                } catch (RuntimeException e) {
                     JOptionPane.showMessageDialog(
                         this, "Erro ao remover usuário: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
                 }

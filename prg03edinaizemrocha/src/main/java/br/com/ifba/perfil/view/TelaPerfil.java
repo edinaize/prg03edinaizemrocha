@@ -89,36 +89,26 @@ public class TelaPerfil extends javax.swing.JFrame {
     tblObrasPerfil.getTableHeader().setForeground(java.awt.Color.WHITE);
     tblObrasPerfil.getTableHeader().setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
         
-    // Ícone de comentario
-    tblObrasPerfil.getColumnModel().getColumn(5).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {
-        @Override
-        public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
-            JLabel label = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-            label.setText("");
-            try {
-                label.setIcon(new ImageIcon(getClass().getResource("/br/com/ifba/usuario/imagens/comentario(1).png")));
-            } catch(Exception e) {
-                  
-            }
-            label.setHorizontalAlignment(SwingConstants.CENTER);
-            return label;
-        }
-    });
-        
-        // Ícone de CORAÇÃO
+        // Ícone de coração na coluna CURTIR
         tblObrasPerfil.getColumnModel().getColumn(4).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {
             @Override
-            public Component getTableCellRendererComponent(JTable table, Object value,boolean isSelected, boolean hasFocus,int row, int column) {
-
+            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
                 JLabel label = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-
-                label.setText("");
-                try {
-                    label.setIcon(new ImageIcon(getClass().getResource("/br/com/ifba/usuario/imagens/heart(2).png")));
-                } catch (Exception e) {
-
-                }
+                label.setIcon(new ImageIcon(getClass().getResource("/br/com/ifba/usuario/imagens/heart.png")));
                 label.setHorizontalAlignment(SwingConstants.CENTER);
+                label.setIconTextGap(5);
+                return label;
+            }
+        });
+
+        // Ícone de comentário na coluna COMENTAR
+        tblObrasPerfil.getColumnModel().getColumn(5).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+                JLabel label = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                label.setIcon(new ImageIcon(getClass().getResource("/br/com/ifba/usuario/imagens/comentario.png")));
+                label.setHorizontalAlignment(SwingConstants.CENTER);
+                label.setIconTextGap(5);
                 return label;
             }
         });
@@ -126,9 +116,7 @@ public class TelaPerfil extends javax.swing.JFrame {
         // Colunas de ação com texto centralizado
         javax.swing.table.DefaultTableCellRenderer centro = new javax.swing.table.DefaultTableCellRenderer();
         centro.setHorizontalAlignment(SwingConstants.CENTER);
-        for (int coluna = 3; coluna <= 5; coluna++) {
-            tblObrasPerfil.getColumnModel().getColumn(coluna).setCellRenderer(centro);
-        }
+            tblObrasPerfil.getColumnModel().getColumn(3).setCellRenderer(centro);
 
         // Oculta, só guarda o id de cada linha
         tblObrasPerfil.getColumnModel().getColumn(6).setMinWidth(0);
@@ -162,8 +150,7 @@ public class TelaPerfil extends javax.swing.JFrame {
                     obra.getId()
                 });
             }
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                     this, "Erro ao carregar obras: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -175,8 +162,7 @@ public class TelaPerfil extends javax.swing.JFrame {
             carregarObras();
         } catch (CurtidaInvalidaException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Curtir", JOptionPane.WARNING_MESSAGE);
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                 this, "Erro ao curtir: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -210,8 +196,7 @@ public class TelaPerfil extends javax.swing.JFrame {
             }
         } catch (ComentarioInvalidoException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Comentar", JOptionPane.WARNING_MESSAGE);
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                 this, "Erro ao comentar: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -253,8 +238,7 @@ public class TelaPerfil extends javax.swing.JFrame {
         try {
             jLabelQtdSeguidores.setText(String.valueOf(seguidorController.contarSeguidores(usuarioPerfil)));
             jLabelQtdSeguindo.setText(String.valueOf(seguidorController.contarSeguindo(usuarioPerfil)));
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             jLabelQtdSeguidores.setText("0");
             jLabelQtdSeguindo.setText("0");
             JOptionPane.showMessageDialog(
@@ -267,8 +251,7 @@ public class TelaPerfil extends javax.swing.JFrame {
         try {
             boolean segue = seguidorController.jaSegue(usuarioLogado, usuarioPerfil);
             jButtonSeguir.setText(segue ? "Deixar de seguir" : "Seguir");
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             jButtonSeguir.setText("Seguir");
         }
     }
@@ -305,8 +288,7 @@ public class TelaPerfil extends javax.swing.JFrame {
         try {
             // categoria nula = todas as categorias
             preencherTabela(obraController.pesquisar(busca, null));
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                 this, "Erro ao buscar obras: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -627,8 +609,7 @@ public class TelaPerfil extends javax.swing.JFrame {
             carregarContadores();
         } catch (SeguidorInvalidoException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Seguir", JOptionPane.WARNING_MESSAGE);
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(
                     this, "Erro ao seguir: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }

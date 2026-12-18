@@ -214,8 +214,7 @@ public class TelaObraCadastrar extends javax.swing.JFrame {
 
         } catch (ObraInvalidaException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Dados inválidos", JOptionPane.ERROR_MESSAGE);
-        } catch (org.springframework.dao.DataAccessException
-                | org.springframework.transaction.TransactionException e) {
+        } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(this,
                 "Não foi possível salvar a obra. Verifique a conexão com o banco.",
                 "Erro ao salvar", JOptionPane.ERROR_MESSAGE);
