@@ -27,7 +27,6 @@ public class ProjetoApplication {
                         .headless(false)
                         .run(args);
 
-        TelaLogin tela = context.getBean(TelaLogin.class);
-        tela.setVisible(true);
+         java.awt.EventQueue.invokeLater(() -> context.getBean(TelaLogin.class).setVisible(true));
     }
 }

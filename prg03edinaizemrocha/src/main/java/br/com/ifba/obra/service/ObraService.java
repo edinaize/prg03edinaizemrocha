@@ -10,6 +10,7 @@ import br.com.ifba.obra.entity.StatusObra;
 import br.com.ifba.obra.exception.ObraInvalidaException;
 import br.com.ifba.obra.repository.ObraRepository;
 import br.com.ifba.obra.validar.ValidadorObra;
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -24,7 +25,6 @@ public class ObraService implements ObraIService {
     private final ObraRepository repository;
 
     private void validar(Obra obra) {
-        if (obra.getStatus() == null) obra.setStatus(StatusObra.RASCUNHO);
         
         if (!ValidadorObra.tituloValido(obra.getTitulo())) {
             throw new ObraInvalidaException("Informe o título da obra.");
@@ -38,6 +38,13 @@ public class ObraService implements ObraIService {
         if (!ValidadorObra.descricaoValida(obra.getDescricao())) {
             throw new ObraInvalidaException("A descrição deve ter no máximo 1000 caracteres.");
         }
+        if (obra.getStatus() == null){ obra.setStatus(StatusObra.RASCUNHO);}
+        
+        // A data de publicação define a ordem do feed
+        if (obra.getStatus() == StatusObra.PUBLICADA && obra.getDataPublicacao() == null) {
+            obra.setDataPublicacao(LocalDate.now());
+        }
+
     }
 
     @Override
@@ -69,8 +76,17 @@ public class ObraService implements ObraIService {
 
     @Override
     public List<Obra> pesquisar(String termo, CategoriaObra categoria) {
-        return repository.search(termo, categoria);
+        String filtro = (termo == null) ? "" : termo.trim();
+        return categoria == null
+                ? repository.search(filtro)
+                : repository.searchPorCategoria(filtro, categoria);
     }
     
-    
+    @Override
+    public List<Obra> listarFeed(String termo, CategoriaObra categoria) {
+        String filtro = (termo == null) ? "" : termo.trim();
+        return categoria == null
+                ? repository.feed(filtro)
+                : repository.feedPorCategoria(filtro, categoria);
+    }
 }

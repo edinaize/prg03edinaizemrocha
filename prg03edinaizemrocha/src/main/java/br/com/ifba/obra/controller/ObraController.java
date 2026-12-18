@@ -50,4 +50,8 @@ public class ObraController implements ObraIController {
     public List<Obra> pesquisar(String termo, CategoriaObra categoria) {
         return service.pesquisar(termo, categoria);
     }
+    @Override
+    public List<Obra> listarFeed(String termo, CategoriaObra categoria) {
+        return service.listarFeed(termo, categoria);
+    }
 }

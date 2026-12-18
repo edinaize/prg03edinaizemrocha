@@ -6,6 +6,8 @@ package br.com.ifba.artista.view;
 
 import br.com.ifba.artista.controller.ArtistaIController;
 import br.com.ifba.artista.entity.Artista;
+import br.com.ifba.login.view.TelaLogin;
+import br.com.ifba.perfil.view.TelaPerfilCriar;
 import br.com.ifba.usuario.controller.UsuarioIController;
 import br.com.ifba.usuario.exception.UsuarioInvalidoException;
 import br.com.ifba.usuario.view.TelaUsuarioListar;
@@ -43,7 +45,6 @@ public class TelaArtistaCadastro extends JFrame {
             btnCadastrar.setText("Salvar alterações");
 
             txtEstilo.setText(artista.getEstilo());
-            txtLocalizacao.setText(artista.getLocalizacao());
         }
 
     }
@@ -60,48 +61,45 @@ public class TelaArtistaCadastro extends JFrame {
 
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
         txtEstilo = new javax.swing.JTextField();
-        txtLocalizacao = new javax.swing.JTextField();
         btnCadastrar = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("Cadastro Artista");
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel1.setText("Cadastro de Artista");
 
-        jLabel2.setText("Estilo");
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel2.setText("Estilo:");
 
-        jLabel3.setText("Localizaçâo");
+        txtEstilo.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        txtEstilo.setText("jTextField1");
-
-        txtLocalizacao.setText("jTextField2");
-
-        btnCadastrar.setText("jButton1");
+        btnCadastrar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnCadastrar.setText("Cadastrar");
         btnCadastrar.addActionListener(this::btnCadastrarActionPerformed);
+
+        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jButton1.setText("Cancelar");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(46, 57, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(46, 46, 46)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel3))
-                                .addGap(31, 31, 31)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtEstilo, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txtLocalizacao, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                        .addComponent(jButton1)
+                        .addGap(59, 59, 59)
+                        .addComponent(btnCadastrar))
+                    .addComponent(jLabel1)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(107, 107, 107)
-                        .addComponent(btnCadastrar)))
-                .addContainerGap(190, Short.MAX_VALUE))
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(67, 67, 67)
+                        .addComponent(txtEstilo, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(111, 111, 111))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -112,13 +110,11 @@ public class TelaArtistaCadastro extends JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(txtEstilo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(29, 29, 29)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 51, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(txtLocalizacao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(45, 45, 45)
-                .addComponent(btnCadastrar)
-                .addContainerGap(80, Short.MAX_VALUE))
+                    .addComponent(jButton1)
+                    .addComponent(btnCadastrar))
+                .addGap(117, 117, 117))
         );
 
         pack();
@@ -127,11 +123,9 @@ public class TelaArtistaCadastro extends JFrame {
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
         // TODO add your handling code here:
         String estilo = txtEstilo.getText().trim();
-        String localizacao = txtLocalizacao.getText().trim();
 
         try {
             artista.setEstilo(estilo);
-            artista.setLocalizacao(localizacao.isEmpty() ? null : localizacao);
 
             // Artista novo ainda não existe no banco
             if (novo) {
@@ -149,7 +143,8 @@ public class TelaArtistaCadastro extends JFrame {
             );
 
             if (novo) {
-                new TelaUsuarioListar(usuarioController, artistaController).setVisible(true);
+                // artista novo: próximo passo é criar o perfil
+                new TelaPerfilCriar(artista, TelaLogin.getInstancia().getPerfilController()).setVisible(true);
             } else {
                 new TelaArtistaListar(usuarioController, artistaController).setVisible(true);
             }
@@ -178,13 +173,22 @@ public class TelaArtistaCadastro extends JFrame {
         }
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        if (novo) {
+            TelaLogin.getInstancia().setVisible(true);
+        } else {
+            new TelaArtistaListar(usuarioController, artistaController).setVisible(true);
+        }
+        this.dispose();
+    // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCadastrar;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JTextField txtEstilo;
-    private javax.swing.JTextField txtLocalizacao;
     // End of variables declaration//GEN-END:variables
 }

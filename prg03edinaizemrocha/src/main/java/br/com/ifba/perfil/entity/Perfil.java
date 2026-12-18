@@ -54,6 +54,11 @@ public class Perfil extends PersistenceEntity{
     @Setter
     private String biografia;
     
+    @Column(length = 255)
+    @Getter
+    @Setter
+    private String localizacao;
+    
     @Column(name = "area_atuacao")
     @Getter
     @Setter
@@ -62,6 +67,8 @@ public class Perfil extends PersistenceEntity{
     // Cada usuário (ou artista) possui no máximo um perfil
     @OneToOne(optional = false)
     @JoinColumn(name = "usuario_id", nullable = false, unique = true)
+    @Getter
+    @Setter
     private Usuario usuario;
 
 }

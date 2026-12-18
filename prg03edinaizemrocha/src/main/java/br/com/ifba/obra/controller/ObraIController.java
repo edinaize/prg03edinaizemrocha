@@ -19,4 +19,5 @@ public interface ObraIController {
     Obra findById(Long id);
     List<Obra> findAll();
     List<Obra> pesquisar(String termo, CategoriaObra categoria);
+    List<Obra> listarFeed(String termo, CategoriaObra categoria);
 }
